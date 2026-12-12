@@ -22,6 +22,15 @@ function esc(s) {
     .replace(/'/g, '&#39;');
 }
 
+// Secrets pasted into the dashboard can carry quotes, spaces or line breaks. Accept one or more
+// addresses separated by commas, with any of those stripped.
+export function recipients(value) {
+  return String(value ?? '')
+    .split(',')
+    .map((v) => v.trim().replace(/^["'<]+|["'>]+$/g, '').trim())
+    .filter((v) => EMAIL_PATTERN.test(v));
+}
+
 function spamCheck(name, message) {
   if (message.length < 10) return 'Message too short.';
   if (message.length > 8000) return 'Message too long.';
@@ -79,8 +88,10 @@ export async function handleContact(request, env, fetchImpl = fetch) {
     return json({ error: spamReason }, 400);
   }
 
-  if (!env.RESEND_API_KEY || !env.CONTACT_TO) {
-    console.error('RESEND_API_KEY or CONTACT_TO not set: contact submission not delivered');
+  const to = recipients(env.CONTACT_TO);
+  const apiKey = String(env.RESEND_API_KEY ?? '').trim().replace(/^["']|["']$/g, '');
+  if (!apiKey || to.length === 0) {
+    console.error('RESEND_API_KEY or a valid CONTACT_TO not set: contact submission not delivered');
     return json({ error: 'The contact form is not configured yet.' }, 500);
   }
 
@@ -88,12 +99,12 @@ export async function handleContact(request, env, fetchImpl = fetch) {
     const r = await fetchImpl('https://api.resend.com/emails', {
       method: 'POST',
       headers: {
-        Authorization: `Bearer ${env.RESEND_API_KEY}`,
+        Authorization: `Bearer ${apiKey}`,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
         from: FROM,
-        to: [env.CONTACT_TO],
+        to,
         reply_to: email,
         subject: `Contact via goreyapps.com — ${name.replace(/[\r\n]+/g, ' ')}`,
         html: `
