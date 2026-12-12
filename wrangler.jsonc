@@ -1,0 +1,20 @@
+// Cloudflare Workers settings: serves this folder as static files, with no server code.
+// Cloudflare builds it with no build command and deploys it with `npx wrangler deploy`.
+// .assetsignore keeps non-site files (this file, the README) off the site.
+{
+  // Must match the Worker's name in Cloudflare, or every build warns and overrides it.
+  "name": "goreyapps",
+  "compatibility_date": "2026-12-01",
+  // Keep the workers.dev address off: the site is served only from goreyapps.com. Wrangler
+  // turns it back on with every deploy unless this says otherwise.
+  "workers_dev": false,
+  // Keep preview addresses for each version (they default to off). Access keeps them private.
+  "preview_urls": true,
+  "assets": {
+    "directory": "./",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+  },
+  // Lets Cloudflare build a private preview of each pull request (`wrangler preview`).
+  "previews": {},
+}
