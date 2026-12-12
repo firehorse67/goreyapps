@@ -12,6 +12,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="/styles.css" />
+    <script src="/contact.js" defer></script>
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
@@ -28,16 +29,61 @@
     <main id="content" class="page">
       <div class="wrap prose">
         <h1>Contact</h1>
-        <!-- Placeholder text: replace with your own. -->
         <p>
-          Placeholder: how you'd like people to get in touch, for example a contact address, a
-          social media profile, or a contact page on another of your sites.
+          Contact me with any comments and feedback about the apps. These are personal apps and I'm
+          not taking feature requests, but if you have problems or see potential enhancements,
+          please let me know.
         </p>
-        <h2>Bugs and suggestions</h2>
-        <p>
-          Placeholder: where to report a problem with an app or suggest an improvement, such as
-          opening an issue in the app's GitHub repository.
-        </p>
+
+        <div class="contact">
+          <p id="contact-noscript" class="form-note">
+            The contact form needs JavaScript. Please turn it on and reload this page.
+          </p>
+          <form id="contact-form" class="contact-form" hidden>
+            <!-- Honeypot: hidden from people, filled in by bots. -->
+            <div class="trap" aria-hidden="true">
+              <label for="website">Website</label>
+              <input type="text" name="website" id="website" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="field">
+              <label for="name">Name</label>
+              <input type="text" name="name" id="name" required maxlength="200" autocomplete="name" />
+            </div>
+
+            <div class="field">
+              <label for="email">Email</label>
+              <input
+                type="email"
+                name="email"
+                id="email"
+                required
+                maxlength="254"
+                autocomplete="email"
+              />
+            </div>
+
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea
+                name="message"
+                id="message"
+                rows="6"
+                required
+                minlength="10"
+                maxlength="8000"
+              ></textarea>
+            </div>
+
+            <p id="contact-form-error" class="form-error" role="alert" hidden></p>
+
+            <button type="submit" id="contact-form-submit" class="button">Send message</button>
+          </form>
+
+          <div id="contact-form-success" class="form-success" tabindex="-1" hidden>
+            <p>Thanks for your message. I'll read it soon.</p>
+          </div>
+        </div>
       </div>
     </main>
 

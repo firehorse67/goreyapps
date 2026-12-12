@@ -6,3 +6,5 @@ wrangler.jsonc
 README.md
 LICENSE
 node_modules
+worker
+.dev.vars
