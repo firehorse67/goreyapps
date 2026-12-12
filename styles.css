@@ -294,6 +294,150 @@ h1 {
   }
 }
 
+/* Blog */
+.post-meta {
+  font-size: 0.875rem !important;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.5rem !important;
+}
+
+.post-meta a {
+  color: var(--forest);
+}
+
+.post-hero {
+  margin: 0 0 2rem;
+  max-width: 46rem;
+}
+
+.post-hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(0, 54, 31, 0.12);
+  border-radius: 0.75rem;
+}
+
+.prose ul {
+  color: var(--muted);
+  font-size: 1.125rem;
+  line-height: 1.625;
+  max-width: 46rem;
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+}
+
+.prose li {
+  margin: 0.25rem 0 0.5rem;
+}
+
+.prose strong {
+  color: var(--ink);
+}
+
+.table-wrap {
+  max-width: 46rem;
+  margin: 0 0 1.25rem;
+  overflow-x: auto;
+}
+
+.table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+}
+
+.table-wrap th,
+.table-wrap td {
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid rgba(0, 54, 31, 0.12);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table-wrap th {
+  color: var(--pine);
+  background: rgba(0, 54, 31, 0.05);
+}
+
+.table-wrap td {
+  color: var(--muted);
+}
+
+.table-wrap td:last-child {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.post-note {
+  margin-top: 2rem !important;
+  font-size: 1rem !important;
+  font-style: italic;
+}
+
+.prose ul.post-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 2rem;
+}
+
+.post-card {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid rgba(0, 54, 31, 0.12);
+  border-radius: 0.75rem;
+  color: inherit;
+  text-decoration: none;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.post-card:hover,
+.post-card:focus-visible {
+  border-color: var(--copper);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.post-card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .post-card {
+    grid-template-columns: 14rem 1fr;
+    align-items: center;
+  }
+}
+
+.post-card-text {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.post-card time {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.post-card-title {
+  color: var(--copper);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.post-card-summary {
+  font-size: 1rem;
+}
+
 /* About page */
 .portrait {
   display: block;

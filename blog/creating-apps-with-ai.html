@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Creating apps with AI — Gorey Apps</title>
+    <meta name="description" content="I&#39;ve built a set of free web apps at goreyapps.com, and two of them will be useful to almost anyone: a PDF toolkit and an image converter." />
+    <meta name="theme-color" content="#00361f" />
+    <link rel="canonical" href="https://goreyapps.com/blog/creating-apps-with-ai" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Creating apps with AI" />
+    <meta property="og:description" content="I've built a set of free web apps at goreyapps.com, and two of them will be useful to almost anyone: a PDF toolkit and an image converter." />
+    <meta property="og:url" content="https://goreyapps.com/blog/creating-apps-with-ai" />
+    <meta property="og:image" content="https://goreyapps.com/img/pdftext.webp" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/gtag-init.js"></script>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T686C64L"></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">Gorey Apps</a>
+        <nav class="nav" aria-label="Main">
+          <a href="/blog/" aria-current="page">Blog</a>
+          <a href="/about">About</a>
+          <a href="/contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="content" class="page">
+      <article class="wrap prose post">
+        <p class="post-meta"><a href="/blog/">Blog</a> · <time datetime="2026-12-12">12 December 2026</time></p>
+        <h1>Creating apps with AI</h1>
+        <figure class="post-hero">
+          <img
+            src="/img/pdftext.webp"
+            width="960"
+            height="600"
+            alt="PDFtext's home page, showing its PDF tools"
+          />
+        </figure>
+        <p>
+          I've built a set of free web apps at <a href="/">goreyapps.com</a>, and two of them will
+          be useful to almost anyone: a PDF toolkit and an image converter. Both work on a computer,
+          phone or iPad, and neither uploads your files anywhere.
+        </p>
+        <p>
+          You know the drill. You need to merge two PDFs, shrink a photo for an email, or sign a
+          form. You search for a free tool, and the top results want you to upload your file to
+          their server, sign up for an account, or put up with a watermark until you pay.
+        </p>
+        <p>
+          That's fine for a cat photo. It's not fine for a payslip, a tax return or a scanned
+          driver's licence. So I built my own with
+          <a href="https://claude.com/product/claude-code" rel="noopener">Claude Code</a>, an AI
+          coding assistant, to meet my own needs. Then I made them public so anyone can use them.
+        </p>
+
+        <h2>PDFtext: every PDF job in one place</h2>
+        <p>
+          <a href="https://pdf.goreyapps.com">PDFtext</a> has 18 tools for the PDF jobs that come
+          up at home and at work. Open the site, pick a tool, drop in your file, and download the
+          result.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">You want to…</th><th scope="col">Use</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Combine several PDFs into one</td><td>Merge PDF</td></tr>
+              <tr><td>Extract specific page ranges, or save every page as its own PDF</td><td>Split PDF</td></tr>
+              <tr><td>Put pages in a different order, or turn them the right way up</td><td>Rearrange PDF, Rotate PDF</td></tr>
+              <tr><td>Sign a form without printing it</td><td>Sign PDF (draw or type your signature, then click where it goes)</td></tr>
+              <tr><td>Fill in a form, add text, or white out a mistake</td><td>Edit PDF</td></tr>
+              <tr><td>Black out account numbers before you send a statement</td><td>Redact PDF</td></tr>
+              <tr><td>Make a large PDF small enough to email</td><td>Compress PDF</td></tr>
+              <tr><td>Turn phone photos of documents into one PDF</td><td>Images to PDF</td></tr>
+              <tr><td>Make a scanned document searchable</td><td>OCR PDF</td></tr>
+              <tr><td>Copy the text out of a PDF cleanly</td><td>PDF to Plain Text</td></tr>
+              <tr><td>Add or remove a password</td><td>Protect PDF, Unlock PDF</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          PDF to Plain Text is the one I use most. Copying text from a PDF usually gives you broken
+          lines, page numbers and headers in the middle of sentences. This tool rebuilds the
+          paragraphs, drops the repeated headers and footers, and keeps lists and tables readable.
+        </p>
+        <p>
+          It also has a PDF Viewer for reading, searching and adding sticky notes. I've tested it on
+          an iPad, and it works well there too.
+        </p>
+
+        <h2>Image Converter: the right format and size, fast</h2>
+        <p>
+          <a href="https://images.goreyapps.com">Image Converter</a> changes images between PNG, JPG
+          and WebP, and resizes them. It handles one photo or a whole batch at once.
+        </p>
+        <p>Some everyday uses:</p>
+        <ul>
+          <li>
+            <strong>A website or form rejects your photo.</strong> Many upload forms only accept
+            JPG, or cap the file size. Convert it to JPG and turn the quality down a little.
+          </li>
+          <li>
+            <strong>A photo is too big to email.</strong> Phone photos are often 3–5 MB. Set a
+            maximum size, such as 1600 pixels, and they usually drop well under 1 MB.
+          </li>
+          <li>
+            <strong>You saved a WebP from a website</strong> and your other software won't open it.
+            Convert it to PNG or JPG.
+          </li>
+          <li>
+            <strong>A screenshot needs to go somewhere quickly.</strong> Take the screenshot, press
+            Ctrl+V on the page, and it's ready to convert.
+          </li>
+        </ul>
+        <p>
+          Each image shows its size before and after, so you can see what you saved. Download them
+          one by one, or all at once as a ZIP file. On a phone or iPad, the Share button sends a
+          converted image straight to Photos, Messages or email.
+        </p>
+        <p>
+          Photos from phones also come out the right way up, which isn't a given with some
+          converters.
+        </p>
+
+        <h2>Your files stay on your device</h2>
+        <p>
+          The apps do all the work inside your web browser. When you open a PDF or a photo, it's
+          read on your own computer, phone or iPad, and it's never sent to a server. There's no
+          account to create and no watermark.
+        </p>
+        <p>
+          You can check this yourself: once a page has loaded, turn off your Wi-Fi and the tools
+          keep working. You can also install them like an app, using your browser's Install option
+          or Add to Home Screen on an iPad, and they'll work offline.
+        </p>
+        <p>To be upfront about two things:</p>
+        <ul>
+          <li>
+            <strong>The websites count visits.</strong> They use Google Analytics to see how many
+            people use each app. It sees page visits, never your files.
+          </li>
+          <li>
+            <strong>For sensitive documents, use your own copy.</strong> The code is free on
+            <a href="https://github.com/firehorse67" rel="noopener">GitHub</a>, and a copy on your
+            own computer only changes when you update it. That's what I do for anything financial
+            or medical.
+          </li>
+        </ul>
+
+        <h2>Three more for particular jobs</h2>
+        <p>The other three apps are more specialised, but you might find a use for them:</p>
+        <ul>
+          <li>
+            <a href="https://markdown.goreyapps.com"><strong>Markdown Editor</strong></a>: a writing
+            app with a live preview, for people who write in Markdown. It exports to PDF and HTML.
+          </li>
+          <li>
+            <a href="https://ledger.goreyapps.com"><strong>Ledger</strong></a>: pulls the key
+            figures out of bills, payslips, rates notices and receipts, and sets them out as tidy
+            text. It's tuned for Australian documents. Because those are sensitive, it's best run on
+            your own computer.
+          </li>
+          <li>
+            <a href="https://json.goreyapps.com"><strong>Docs to JSON</strong></a>: turns Word
+            documents into structured data. It's mostly useful if you're feeding documents into
+            other software or an AI tool.
+          </li>
+        </ul>
+
+        <h2>Try them</h2>
+        <p>
+          All five apps are at <a href="/">goreyapps.com</a>, free, with nothing to sign up for.
+          Start with <a href="https://pdf.goreyapps.com">PDFtext</a> or
+          <a href="https://images.goreyapps.com">Image Converter</a> next time you'd otherwise
+          reach for an upload site.
+        </p>
+        <p>
+          These are personal apps, so I'm not taking feature requests. But if something doesn't
+          work, or you spot an improvement, <a href="/contact">let me know</a>. And if they save you
+          some time, you can <a href="https://stripe.com/@goreymedia" rel="noopener">buy me a coffee</a>.
+        </p>
+        <p class="post-note">
+          Also published on
+          <a href="https://goreythings.com/articles/creating-apps-with-ai" rel="noopener">Gorey Things</a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>
+          © 2026
+          <a class="owner" href="https://www.goreymedia.com/" rel="noopener">Michael Gorey</a>. All
+          rights reserved.
+        </p>
+        <ul class="social">
+          <li>
+            <a href="https://www.linkedin.com/in/michael-gorey/" rel="noopener" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                <path
+                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.063 2.063 0 1 1 0-4.126 2.063 2.063 0 0 1 0 4.126zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+                />
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://x.com/GoreyThings" rel="noopener" aria-label="X (Twitter)">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                <path
+                  d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"
+                />
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/firehorse67" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                <path
+                  d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                />
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>
