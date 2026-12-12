@@ -20,6 +20,9 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
   },
+  // Keep Workers Logs on, so contact-form errors (such as Resend's replies) are recorded. Only
+  // /api/* runs the Worker, so this logs form submissions alone.
+  "observability": { "enabled": true },
   // Lets Cloudflare build a private preview of each pull request (`wrangler preview`).
   "previews": {},
   // Secrets, set in the Cloudflare dashboard (Settings, Variables and Secrets), not here:
