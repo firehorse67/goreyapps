@@ -294,6 +294,32 @@ h1 {
   }
 }
 
+/* About page */
+.portrait {
+  display: block;
+  width: 100%;
+  max-width: 14rem;
+  height: auto;
+  margin: 0 0 1.5rem;
+  border-radius: 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .portrait {
+    float: right;
+    margin: 0.25rem 0 1.5rem 2rem;
+  }
+}
+
+.sites {
+  clear: both;
+  padding-left: 1.25rem;
+}
+
+.sites li {
+  margin: 0.25rem 0;
+}
+
 /* Contact form (fields as on goreymedia.com) */
 .contact {
   max-width: 36rem;
