@@ -2,7 +2,7 @@
 
 The home page for [goreyapps.com](https://goreyapps.com): a showcase of personal web apps built with Claude Code, each linked to its own subdomain.
 
-It's plain HTML and CSS with system fonts, with no build step and no outside requests. The only script is the contact form's, and the only server code is its handler.
+It's plain HTML and CSS with system fonts, with no build step. The only scripts are the contact form's and Google Tag Manager (`GTM-T686C64L`, set up in `gtag-init.js`; `_headers` allows Google's tag and analytics addresses). The only server code is the contact form's handler.
 
 | File | Purpose |
 |---|---|
