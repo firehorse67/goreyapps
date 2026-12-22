@@ -2,7 +2,7 @@
 
 > Run PDF tools, a Markdown editor, an image converter, and more directly in your browser. Personal web apps by Michael Gorey, built with Claude Code.
 
-Michael Gorey made these apps to meet his own needs and released them publicly for anyone to use. Each app has its own web address. The code is at https://github.com/firehorse67.
+Michael Gorey made these apps for personal use and released them publicly for anyone to use. Each app has its own web address. The code is at https://github.com/firehorse67.
 
 ## Apps
 
@@ -15,7 +15,7 @@ Michael Gorey made these apps to meet his own needs and released them publicly f
 
 ## Pages
 
-- [About](https://goreyapps.com/about): About Gorey Apps and the person who made them.
-- [Contact](https://goreyapps.com/contact): How to get in touch about Gorey Apps.
+- [About](https://goreyapps.com/about): Meet Michael Gorey, the tech nerd and Linux user behind Gorey Apps, and find out why these web apps were made with Claude Code and shared for anyone to use.
+- [Contact](https://goreyapps.com/contact): Send Michael Gorey feedback about PDFtext, Markdown Editor, Image Converter and the other Gorey Apps, or report a problem using the contact form.
 - [Creating apps with AI](https://goreyapps.com/blog/creating-apps-with-ai): I've built a set of free web apps at goreyapps.com, and two of them will be useful to almost anyone: a PDF toolkit and an image converter.
-- [Blog](https://goreyapps.com/blog/): Notes on the Gorey Apps: what they are for, and how they were made.
+- [Blog](https://goreyapps.com/blog/): Notes on building web apps with AI and using them for everyday jobs, such as merging PDFs and converting images, without uploading your files.

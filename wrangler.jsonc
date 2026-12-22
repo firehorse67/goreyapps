@@ -8,7 +8,7 @@
   "name": "goreyapps",
   "compatibility_date": "2026-12-01",
   "main": "worker/index.js",
-  // Refreshes sitemap.xml, llms.txt and the home page's structured data before each deploy.
+  // Refreshes sitemap.xml, llms.txt and each page's structured data before each deploy.
   "build": { "command": "node scripts/generate-discovery.mjs" },
   // Keep the workers.dev address off: the site is served only from goreyapps.com. Wrangler
   // turns it back on with every deploy unless this says otherwise.

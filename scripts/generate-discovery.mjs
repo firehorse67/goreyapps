@@ -1,4 +1,4 @@
-// Writes sitemap.xml, llms.txt and the home page's structured data from the pages themselves, so
+// Writes sitemap.xml, llms.txt and each page's structured data from the pages themselves, so
 // a new app or blog post only has to be added to the HTML. Wrangler runs this before each deploy
 // (`build` in wrangler.jsonc). To run it by hand: node scripts/generate-discovery.mjs
 import { execFileSync } from 'node:child_process';
@@ -43,6 +43,7 @@ const pages = files
   .filter(({ html }) => !/<meta\s+name="robots"\s+content="[^"]*noindex/.test(html))
   .map(({ file, html }) => ({
     file,
+    html,
     url: find(html, /<link rel="canonical" href="([^"]+)"/, `the canonical link in ${file}`),
     title: plain(find(html, /<h1>([\s\S]*?)<\/h1>/, `the h1 in ${file}`)),
     description: plain(
@@ -64,65 +65,115 @@ const apps = [...home.matchAll(/<a class="app" href="([^"]+)">([\s\S]*?)<\/a>/g)
 );
 if (!apps.length) throw new Error('generate-discovery: no apps found in index.html');
 
-// Structured data. "<" is escaped so that no text can close the script element.
-const PERSON = `${SITE}/#michael-gorey`;
-const homeDescription = pages.find((p) => p.file === 'index.html').description;
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'WebSite',
-      '@id': `${SITE}/#website`,
-      url: `${SITE}/`,
-      name: 'Gorey Apps',
-      description: homeDescription,
-      inLanguage: 'en-AU',
-      publisher: { '@id': PERSON },
-    },
-    {
-      '@type': 'Person',
-      '@id': PERSON,
-      name: 'Michael Gorey',
-      url: `${SITE}/about`,
-      image: `${SITE}/img/michael-gorey.webp`,
-      sameAs: [
-        'https://www.gorey.com.au/',
-        'https://www.linkedin.com/in/michael-gorey/',
-        'https://x.com/GoreyThings',
-        'https://github.com/firehorse67',
-      ],
-    },
-    {
-      '@type': 'CollectionPage',
-      '@id': `${SITE}/#webpage`,
-      url: `${SITE}/`,
-      name: plain(find(home, /<title>([^<]*)<\/title>/, 'the home page title')),
-      description: homeDescription,
-      inLanguage: 'en-AU',
-      isPartOf: { '@id': `${SITE}/#website` },
-      mainEntity: {
-        '@type': 'ItemList',
-        itemListElement: apps.map((app, i) => ({
-          '@type': 'ListItem',
-          position: i + 1,
-          item: {
-            '@type': 'WebApplication',
-            '@id': `${app.url}#app`,
-            url: app.url,
-            name: app.name,
-            description: app.description,
-            image: app.image,
-            author: { '@id': PERSON },
-          },
-        })),
-      },
-    },
+// Structured data. Every page describes the site and its author, then itself.
+const PERSON = { '@id': `${SITE}/#michael-gorey` };
+const WEBSITE = { '@id': `${SITE}/#website` };
+const homePage = pages.find((p) => p.file === 'index.html');
+const homeDescription = homePage.description;
+const website = {
+  '@type': 'WebSite',
+  ...WEBSITE,
+  url: `${SITE}/`,
+  name: 'Gorey Apps',
+  description: homeDescription,
+  inLanguage: 'en-AU',
+  publisher: PERSON,
+};
+const person = {
+  '@type': 'Person',
+  ...PERSON,
+  name: 'Michael Gorey',
+  url: `${SITE}/about`,
+  image: `${SITE}/img/michael-gorey.webp`,
+  sameAs: [
+    'https://www.gorey.com.au/',
+    'https://www.linkedin.com/in/michael-gorey/',
+    'https://x.com/GoreyThings',
+    'https://github.com/firehorse67',
   ],
 };
-const json = JSON.stringify(structuredData, null, 2).replace(/</g, '\\u003c');
+const isPost = ({ file }) => file.startsWith('blog/') && file !== 'blog/index.html';
+const postDetails = (page) => ({
+  '@type': 'BlogPosting',
+  '@id': `${page.url}#post`,
+  url: page.url,
+  headline: page.title,
+  description: page.description,
+  datePublished: find(page.html, /<time datetime="([^"]+)"/, `the date in ${page.file}`),
+  image: find(page.html, /<meta property="og:image" content="([^"]+)"/, `og:image in ${page.file}`),
+  inLanguage: 'en-AU',
+  author: PERSON,
+  publisher: PERSON,
+});
+const appDetails = (app) => ({
+  '@type': 'WebApplication',
+  '@id': `${app.url}#app`,
+  url: app.url,
+  name: app.name,
+  description: app.description,
+  image: app.image,
+  author: PERSON,
+});
+
+// What is particular to each kind of page. Any other page is a plain WebPage.
+function pageDetails(page) {
+  switch (page.file) {
+    case 'index.html':
+      return {
+        '@type': 'CollectionPage',
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: apps.map((app, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            item: appDetails(app),
+          })),
+        },
+      };
+    case 'about.html':
+      return { '@type': 'AboutPage', mainEntity: PERSON };
+    case 'contact.html':
+      return { '@type': 'ContactPage' };
+    case 'blog/index.html':
+      return {
+        '@type': 'CollectionPage',
+        mainEntity: {
+          '@type': 'Blog',
+          '@id': `${page.url}#blog`,
+          url: page.url,
+          name: 'Gorey Apps Blog',
+          author: PERSON,
+          blogPost: pages.filter(isPost).map(postDetails),
+        },
+      };
+    default:
+      return isPost(page) ? { '@type': 'WebPage', mainEntity: postDetails(page) } : { '@type': 'WebPage' };
+  }
+}
+
 const block = /(<script type="application\/ld\+json" id="structured-data">)[\s\S]*?(<\/script>)/;
-find(home, block, 'the structured-data script in index.html');
-write('index.html', home.replace(block, (_, open, close) => `${open}\n${json}\n    ${close}`));
+for (const page of pages) {
+  const data = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      website,
+      person,
+      {
+        '@id': `${page.url}#webpage`,
+        url: page.url,
+        name: plain(find(page.html, /<title>([^<]*)<\/title>/, `the title in ${page.file}`)),
+        description: page.description,
+        inLanguage: 'en-AU',
+        isPartOf: WEBSITE,
+        ...pageDetails(page),
+      },
+    ],
+  };
+  // "<" is escaped so that no text can close the script element.
+  const json = JSON.stringify(data, null, 2).replace(/</g, '\\u003c');
+  find(page.html, block, `the structured-data script in ${page.file}`);
+  write(page.file, page.html.replace(block, (_, open, close) => `${open}\n${json}\n    ${close}`));
+}
 
 // Sitemap. A date is the page's last commit, or today if it has uncommitted changes. Cloudflare
 // may build from a copy without full history, where commit dates would be wrong, so there the
@@ -163,8 +214,8 @@ const link = ({ title, name, url, description }) => `- [${name ?? title}](${url}
 write(
   'llms.txt',
   `# Gorey Apps\n\n> ${homeDescription}\n\n` +
-    'Michael Gorey made these apps to meet his own needs and released them publicly for anyone to ' +
-    'use. Each app has its own web address. The code is at https://github.com/firehorse67.\n\n' +
+    'Michael Gorey made these apps for personal use and released them publicly for anyone to use. ' +
+    'Each app has its own web address. The code is at https://github.com/firehorse67.\n\n' +
     `## Apps\n\n${apps.map(link).join('')}\n` +
     `## Pages\n\n${pages.filter((p) => p.file !== 'index.html').map(link).join('')}`,
 );

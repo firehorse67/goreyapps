@@ -9,10 +9,10 @@ It's plain HTML and CSS with system fonts, with no framework. One small script k
 | `index.html`, `about.html`, `contact.html`, `404.html` | The pages |
 | `contact.js` | Sends the contact form to `/api/contact` |
 | `worker/index.js` | The contact form handler: validates, filters spam and emails the message via Resend |
-| `scripts/generate-discovery.mjs` | Writes `sitemap.xml`, `llms.txt` and the structured data in `index.html` |
+| `scripts/generate-discovery.mjs` | Writes `sitemap.xml`, `llms.txt` and the structured data in each page |
 | `robots.txt` | Lets crawlers in and points them to the sitemap |
 | `styles.css` | Shared styles, modelled on www.gorey.com.au (green `#00361f`) |
-| `img/` | App screenshots, 960×600 WebP, and `social-preview.png`, the 1200×630 image shown when the home page is shared |
+| `img/` | App screenshots, 960×600 WebP, and `social-preview.png`, the 1200×630 image shown when a page is shared |
 | `_headers` | Security headers and image caching on Cloudflare |
 | `wrangler.jsonc`, `.assetsignore` | Cloudflare settings; the ignore file keeps non-site files off the site |
 
@@ -41,10 +41,10 @@ Copy one `<li>` in the `apps` list in `index.html`, change the link, title and t
 
 ## Search and AI files
 
-`sitemap.xml`, `llms.txt` and the structured data in `index.html` are written by a script that reads the app list and the pages, so don't edit them by hand. `npx wrangler deploy` runs it automatically. To update the committed copies, run:
+`sitemap.xml`, `llms.txt` and the structured data in each page are written by a script that reads the app list and the pages, so don't edit them by hand. `npx wrangler deploy` runs it automatically. To update the committed copies, run:
 
 ```bash
 node scripts/generate-discovery.mjs
 ```
 
-A new app or blog post is picked up from the HTML. Pages need a canonical link, a description and an `<h1>`.
+A new app or blog post is picked up from the HTML. Pages need a canonical link, a description, an `<h1>` and an empty `<script type="application/ld+json" id="structured-data"></script>` in the head. Blog posts also need an `og:image` and a `<time datetime="…">`. The simplest way to start a page is to copy an existing one.
