@@ -12,6 +12,7 @@ Michael Gorey made these apps for personal use and released them publicly for an
 - [Image Converter](https://images.goreyapps.com/): Convert images between PNG, JPG and WebP in your browser, one at a time or in a batch. You can also resize them, adjust the quality, and download the lot as a ZIP file. Location data stored in a photo is left out of the converted copy.
 - [Docs to JSON](https://json.goreyapps.com/): Turn Word documents (.docx) into clean, structured JSON or Markdown, ready for notes apps, workflows and AI tools. Headings, lists and tables are kept. Images are left out.
 - [Age Counter](https://age.goreyapps.com/): Enter your name, date, time and place of birth to work out exactly how old you are, in years, months, days, hours and minutes. If you don't know the time you were born, it uses noon.
+- [SEO Audit](https://seo.goreyapps.com/): Enter a web address to check the page for search and speed problems, and get suggested fixes. It looks at titles, headings, social previews and Google PageSpeed results. Unlike the other apps, it uses a server to fetch the page.
 
 ## Pages
 
