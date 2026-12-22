@@ -1,0 +1,21 @@
+# Gorey Apps
+
+> Run PDF tools, a Markdown editor, an image converter, and more directly in your browser. Personal web apps by Michael Gorey, built with Claude Code.
+
+Michael Gorey made these apps to meet his own needs and released them publicly for anyone to use. Each app has its own web address. The code is at https://github.com/firehorse67.
+
+## Apps
+
+- [PDFtext](https://pdf.goreyapps.com/): A privacy-first PDF toolkit. Turn PDFs into clean plain text or wiki Markdown, or edit, merge, split, sign, compress, redact or OCR them, all in your browser. It can also turn photos into a PDF, and add or remove a password.
+- [Markdown Editor](https://markdown.goreyapps.com/): A distraction-free Markdown editor with live preview and optional Vim keys. It handles tables, footnotes and maths. Import Markdown, text, HTML, PDF or JSON files, and export to Markdown, HTML, PDF and JSON.
+- [Ledger](https://ledger.goreyapps.com/): Turns bills, payslips, rates notices and receipts into Markdown or JSON notes, with the key figures pulled out, ready to use with AI. It reads PDFs, photos and pasted screenshots. It's tuned for Australian documents, and you should check the figures before relying on them.
+- [Image Converter](https://images.goreyapps.com/): Convert images between PNG, JPG and WebP in your browser, one at a time or in a batch. You can also resize them, adjust the quality, and download the lot as a ZIP file. Location data stored in a photo is left out of the converted copy.
+- [Docs to JSON](https://json.goreyapps.com/): Turn Word documents (.docx) into clean, structured JSON or Markdown, ready for notes apps, workflows and AI tools. Headings, lists and tables are kept. Images are left out.
+- [Age Counter](https://age.goreyapps.com/): Enter your name, date, time and place of birth to work out exactly how old you are, in years, months, days, hours and minutes. If you don't know the time you were born, it uses noon.
+
+## Pages
+
+- [About](https://goreyapps.com/about): About Gorey Apps and the person who made them.
+- [Contact](https://goreyapps.com/contact): How to get in touch about Gorey Apps.
+- [Creating apps with AI](https://goreyapps.com/blog/creating-apps-with-ai): I've built a set of free web apps at goreyapps.com, and two of them will be useful to almost anyone: a PDF toolkit and an image converter.
+- [Blog](https://goreyapps.com/blog/): Notes on the Gorey Apps: what they are for, and how they were made.

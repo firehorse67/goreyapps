@@ -1,13 +1,15 @@
 // Cloudflare Workers settings: serves this folder as static files. The only server code is the
 // contact form handler in worker/index.js, which runs for /api/* alone (run_worker_first), so
 // every other request is a free static-asset request.
-// Cloudflare builds it with no build command and deploys it with `npx wrangler deploy`.
+// Cloudflare builds it with no build command of its own and deploys it with `npx wrangler deploy`.
 // .assetsignore keeps non-site files (this file, the README) off the site.
 {
   // Must match the Worker's name in Cloudflare, or every build warns and overrides it.
   "name": "goreyapps",
   "compatibility_date": "2026-12-01",
   "main": "worker/index.js",
+  // Refreshes sitemap.xml, llms.txt and the home page's structured data before each deploy.
+  "build": { "command": "node scripts/generate-discovery.mjs" },
   // Keep the workers.dev address off: the site is served only from goreyapps.com. Wrangler
   // turns it back on with every deploy unless this says otherwise.
   "workers_dev": false,

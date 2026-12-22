@@ -7,4 +7,5 @@ README.md
 LICENSE
 node_modules
 worker
+scripts
 .dev.vars
